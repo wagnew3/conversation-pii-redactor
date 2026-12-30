@@ -238,12 +238,19 @@ class PrivacyFilterDetector:
                     continue
                 start = item.get("start")
                 end = item.get("end")
-                if start is None or end is None or int(end) <= int(start):
+                if start is None or end is None:
+                    continue
+                s_idx, e_idx = int(start), int(end)
+                while s_idx < e_idx and chunk[s_idx].isspace():
+                    s_idx += 1
+                while e_idx > s_idx and chunk[e_idx - 1].isspace():
+                    e_idx -= 1
+                if e_idx <= s_idx:
                     continue
                 spans.append(
                     PiiSpan(
-                        start=offset + int(start),
-                        end=offset + int(end),
+                        start=offset + s_idx,
+                        end=offset + e_idx,
                         entity_type=label,
                         score=score,
                         source=self.name,
