@@ -10,7 +10,7 @@ Overlapping detections from both engines are merged into a single clean `[ENTITY
 
 ```bash
 # 1. Clone and install (or install directly via pip + git)
-git clone https://github.com/<YOUR_ORG_OR_USER>/conversation-pii-redactor.git
+git clone https://github.com/wagnew3/conversation-pii-redactor.git
 cd conversation-pii-redactor
 python3 -m venv .venv
 source .venv/bin/activate
@@ -23,7 +23,7 @@ python -m spacy download en_core_web_sm
 Direct `pip` install from GitHub:
 
 ```bash
-pip install "git+https://github.com/<YOUR_ORG_OR_USER>/conversation-pii-redactor.git"
+pip install "git+https://github.com/wagnew3/conversation-pii-redactor.git"
 python -m spacy download en_core_web_sm
 ```
 
